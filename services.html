@@ -162,6 +162,10 @@ tailwind.config = {
   .surgery-row .sr-desc { @apply mt-2 block text-sm leading-[1.6]; }
   .surgery-row .sr-arrow { @apply grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mist text-brand transition-transform duration-300; }
   .surgery-row:hover .sr-arrow, .surgery-row:focus-visible .sr-arrow { transform: translateX(4px); }
+  /* a procedure listed without its own page yet: same row, no lift, no arrow, quieter surface */
+  .surgery-row.is-static { @apply bg-white/60 shadow-none; }
+  .surgery-row.is-static:hover, .surgery-row.is-static:active { transform: none; @apply shadow-none ring-tint; }
+  .surgery-row.is-static:hover .sr-title { @apply text-ink; }
 
   .prose-p { @apply leading-[1.75]; }
   .link-inline { @apply font-semibold text-brand underline decoration-sky2 decoration-2 underline-offset-4 outline-none transition-colors duration-150; }
@@ -213,7 +217,7 @@ tailwind.config = {
             <div class="flex gap-x-6">
               <div>
               <p class="whitespace-nowrap px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-haze">Procedures</p>
-              <a href="cataract-and-refractive-lens-exchange" class="sublink">Cataract Surgery</a><a href="cataract-and-refractive-lens-exchange" class="sublink">Refractive Lens Exchange</a><a href="intraocular-lens-options" class="sublink">Intraocular Lens Options</a><a href="pterygium-surgery" class="sublink">Pterygium Surgery</a><a href="oculoplastic-surgery" class="sublink">Oculoplastic Surgery</a><a href="glaucoma-surgery" class="sublink">Glaucoma Surgery</a><a href="laser-eye-surgery" class="sublink">Laser Eye Surgery</a>
+              <a href="cataract-and-refractive-lens-exchange" class="sublink">Cataract Surgery</a><a href="cataract-and-refractive-lens-exchange" class="sublink">Refractive Lens Exchange</a><a href="intraocular-lens-options" class="sublink">Intraocular Lens Options</a><a href="pterygium-surgery" class="sublink">Pterygium Surgery</a><a href="oculoplastic-surgery" class="sublink">Oculoplastic Surgery</a><a href="laser-eye-surgery" class="sublink">Laser Eye Surgery</a>
             </div>
               <div>
               <p class="whitespace-nowrap px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-haze">Your Visit</p>
@@ -250,7 +254,7 @@ tailwind.config = {
       <div class="pb-4 pl-4">
         <a href="services" class="block py-2 text-sm font-semibold text-brand">Our Services — overview</a>
         <p class="pb-1 pt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-haze">Procedures</p>
-        <a href="cataract-and-refractive-lens-exchange" class="block py-2 text-sm text-slate2">Cataract Surgery</a><a href="cataract-and-refractive-lens-exchange" class="block py-2 text-sm text-slate2">Refractive Lens Exchange</a><a href="intraocular-lens-options" class="block py-2 text-sm text-slate2">Intraocular Lens Options</a><a href="pterygium-surgery" class="block py-2 text-sm text-slate2">Pterygium Surgery</a><a href="oculoplastic-surgery" class="block py-2 text-sm text-slate2">Oculoplastic Surgery</a><a href="glaucoma-surgery" class="block py-2 text-sm text-slate2">Glaucoma Surgery</a><a href="laser-eye-surgery" class="block py-2 text-sm text-slate2">Laser Eye Surgery</a>
+        <a href="cataract-and-refractive-lens-exchange" class="block py-2 text-sm text-slate2">Cataract Surgery</a><a href="cataract-and-refractive-lens-exchange" class="block py-2 text-sm text-slate2">Refractive Lens Exchange</a><a href="intraocular-lens-options" class="block py-2 text-sm text-slate2">Intraocular Lens Options</a><a href="pterygium-surgery" class="block py-2 text-sm text-slate2">Pterygium Surgery</a><a href="oculoplastic-surgery" class="block py-2 text-sm text-slate2">Oculoplastic Surgery</a><a href="laser-eye-surgery" class="block py-2 text-sm text-slate2">Laser Eye Surgery</a>
         <p class="pb-1 pt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-haze">Your Visit</p>
         <a href="consults" class="block py-2 text-sm text-slate2">Consults</a><a href="surgery-faqs" class="block py-2 text-sm text-slate2">Surgery FAQs</a><a href="anaesthesia" class="block py-2 text-sm text-slate2">Anaesthesia</a>
       </div>
@@ -354,14 +358,13 @@ tailwind.config = {
         <span><span class="sr-title">Oculoplastic Surgery</span><span class="sr-desc">Eyelid, tear drainage and periocular procedures.</span></span>
         <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
-      <a href="glaucoma-surgery" class="surgery-row reveal group" style="transition-delay:.24s">
-        <span><span class="sr-title">Glaucoma Surgery</span><span class="sr-desc">Performed locally in our Nelson day-surgery theatre complex.</span></span>
-        <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-      <a href="laser-eye-surgery" class="surgery-row reveal group" style="transition-delay:.3s">
+      <a href="laser-eye-surgery" class="surgery-row reveal group" style="transition-delay:.24s">
         <span><span class="sr-title">Laser Eye Surgery</span><span class="sr-desc">Assessment in Nelson, in partnership with a leading laser surgeon.</span></span>
         <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
+      <div class="surgery-row is-static reveal" style="transition-delay:.3s">
+        <span><span class="sr-title">Glaucoma Surgery</span><span class="sr-desc">Performed at <a href="https://www.southerncrossnelsonhospital.co.nz/" target="_blank" rel="noopener" class="link-inline">Southern Cross Nelson Hospital</a> (formerly Manuka Street Hospital).</span></span>
+      </div>
     </div>
   </div>
 </section>

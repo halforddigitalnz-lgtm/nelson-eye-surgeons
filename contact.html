@@ -221,7 +221,7 @@ tailwind.config = {
             <div class="flex gap-x-6">
               <div>
               <p class="whitespace-nowrap px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-haze">Procedures</p>
-              <a href="cataract-and-refractive-lens-exchange" class="sublink">Cataract Surgery</a><a href="cataract-and-refractive-lens-exchange" class="sublink">Refractive Lens Exchange</a><a href="intraocular-lens-options" class="sublink">Intraocular Lens Options</a><a href="pterygium-surgery" class="sublink">Pterygium Surgery</a><a href="oculoplastic-surgery" class="sublink">Oculoplastic Surgery</a><a href="glaucoma-surgery" class="sublink">Glaucoma Surgery</a><a href="laser-eye-surgery" class="sublink">Laser Eye Surgery</a>
+              <a href="cataract-and-refractive-lens-exchange" class="sublink">Cataract Surgery</a><a href="cataract-and-refractive-lens-exchange" class="sublink">Refractive Lens Exchange</a><a href="intraocular-lens-options" class="sublink">Intraocular Lens Options</a><a href="pterygium-surgery" class="sublink">Pterygium Surgery</a><a href="oculoplastic-surgery" class="sublink">Oculoplastic Surgery</a><a href="laser-eye-surgery" class="sublink">Laser Eye Surgery</a>
             </div>
               <div>
               <p class="whitespace-nowrap px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-haze">Your Visit</p>
@@ -258,7 +258,7 @@ tailwind.config = {
       <div class="pb-4 pl-4">
         <a href="services" class="block py-2 text-sm font-semibold text-brand">Our Services — overview</a>
         <p class="pb-1 pt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-haze">Procedures</p>
-        <a href="cataract-and-refractive-lens-exchange" class="block py-2 text-sm text-slate2">Cataract Surgery</a><a href="cataract-and-refractive-lens-exchange" class="block py-2 text-sm text-slate2">Refractive Lens Exchange</a><a href="intraocular-lens-options" class="block py-2 text-sm text-slate2">Intraocular Lens Options</a><a href="pterygium-surgery" class="block py-2 text-sm text-slate2">Pterygium Surgery</a><a href="oculoplastic-surgery" class="block py-2 text-sm text-slate2">Oculoplastic Surgery</a><a href="glaucoma-surgery" class="block py-2 text-sm text-slate2">Glaucoma Surgery</a><a href="laser-eye-surgery" class="block py-2 text-sm text-slate2">Laser Eye Surgery</a>
+        <a href="cataract-and-refractive-lens-exchange" class="block py-2 text-sm text-slate2">Cataract Surgery</a><a href="cataract-and-refractive-lens-exchange" class="block py-2 text-sm text-slate2">Refractive Lens Exchange</a><a href="intraocular-lens-options" class="block py-2 text-sm text-slate2">Intraocular Lens Options</a><a href="pterygium-surgery" class="block py-2 text-sm text-slate2">Pterygium Surgery</a><a href="oculoplastic-surgery" class="block py-2 text-sm text-slate2">Oculoplastic Surgery</a><a href="laser-eye-surgery" class="block py-2 text-sm text-slate2">Laser Eye Surgery</a>
         <p class="pb-1 pt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-haze">Your Visit</p>
         <a href="consults" class="block py-2 text-sm text-slate2">Consults</a><a href="surgery-faqs" class="block py-2 text-sm text-slate2">Surgery FAQs</a><a href="anaesthesia" class="block py-2 text-sm text-slate2">Anaesthesia</a>
       </div>
@@ -322,12 +322,13 @@ tailwind.config = {
             <p class="field-error" data-error-for="reason">Please choose the reason for your visit.</p>
           </fieldset>
 
-          <!-- Cataract pre-consultation questionnaire: revealed when "Cataract" is selected.
-               Paola is preparing the questions; add them inside #cataractQs and they will submit with the form. -->
+          <!-- Cataract Questionnaire (Google Form): shown when "Cataract" or "Refractive lens exchange" is selected. -->
           <div id="cataractPanel" class="mt-6 hidden rounded-2xl border border-brand/25 bg-crest/30 p-6 md:p-7" aria-live="polite">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">Cataract pre-consultation questions</p>
-            <p class="prose-p mt-3 text-[15px]">Answering a few short questions before your visit helps us plan your consultation. Our ophthalmic technician is finalising this questionnaire, and it will appear here shortly. In the meantime, feel free to tell us about your vision in the box below.</p>
-            <div id="cataractQs" class="mt-5 space-y-5"></div>
+            <p class="field-label">Cataract Questionnaire</p>
+            <p class="prose-p mt-2 max-w-2xl text-[15px]">If you are coming to see us for a cataract assessment, cataract surgery or refractive lens exchange, please also fill in our Cataract Questionnaire. Your answers help us plan your consultation.</p>
+            <a href="https://forms.gle/V2xY1knjMEp7xp2G9" target="_blank" rel="noopener" class="btn-ghost mt-5 !bg-white">Open the Cataract Questionnaire
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3 7 9M11 9v3.5a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 2 12.5v-6A1.5 1.5 0 0 1 3.5 5H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <p class="mt-4 text-sm leading-[1.6] text-slate2">It opens in a new tab. Come back to this page to send your appointment request.</p>
           </div>
 
           <fieldset class="mt-10">
@@ -431,6 +432,7 @@ tailwind.config = {
               <p class="text-sm font-semibold text-ink">Before your visit</p>
               <ul class="mt-3 space-y-2.5 text-[15px] leading-[1.5]">
                 <li><a href="consults" class="link-inline">What happens at a consult</a></li>
+                <li><a href="https://forms.gle/V2xY1knjMEp7xp2G9" target="_blank" rel="noopener" class="link-inline">Cataract Questionnaire</a></li>
                 <li><a href="surgery-faqs" class="link-inline">Surgery FAQs</a></li>
                 <li><a href="patient-info" class="link-inline">Patient information sheets</a></li>
                 <li><a href="patient-info#your-rights" class="link-inline">Your rights and responsibilities</a></li>
@@ -547,12 +549,10 @@ tailwind.config = {
     const drop = fileInput.closest('.dropzone');
     const showErr = (key, on) => form.querySelector(`[data-error-for="${key}"]`)?.classList.toggle('show', !!on);
 
-    // cataract questionnaire reveal
+    // cataract questionnaire link: shown for cataract and refractive lens exchange
     form.querySelectorAll('input[name="reason"]').forEach(r => r.addEventListener('change', () => {
-      const isCat = form.reason.value === 'Cataract';
+      const isCat = ['Cataract', 'Refractive lens exchange'].includes(form.reason.value);
       panel.classList.toggle('hidden', !isCat);
-      if (isCat) panel.querySelectorAll('input,select,textarea').forEach(el => el.disabled = false);
-      else panel.querySelectorAll('input,select,textarea').forEach(el => el.disabled = true);
       showErr('reason', false);
     }));
 
