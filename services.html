@@ -167,6 +167,26 @@ tailwind.config = {
   .surgery-row.is-static:hover, .surgery-row.is-static:active { transform: none; @apply shadow-none ring-tint; }
   .surgery-row.is-static:hover .sr-title { @apply text-ink; }
 
+  /* the two halves of the page share one heading lockup: the name on the left, what it covers on the right */
+  .section-head { @apply flex flex-col gap-3 border-b border-ink/10 pb-7 md:flex-row md:items-end md:justify-between md:gap-12 md:pb-9; }
+  .section-head h2 { @apply font-display text-4xl font-semibold leading-none tracking-[-0.03em] md:text-5xl; }
+  .section-head p { @apply max-w-md text-lg leading-[1.5] md:text-right md:text-xl; text-wrap: balance; }
+
+  /* in-page index under the overarching statement: names the two halves and jumps to each */
+  .jump { @apply flex items-center justify-between gap-5 border-t border-tint py-6 outline-none; }
+  .jump:last-child { @apply border-b; }
+  .jump .jp-title { @apply block font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink transition-colors duration-200; }
+  .jump .jp-desc { @apply mt-1.5 block text-sm leading-[1.6]; }
+  .jump .jp-arrow { @apply grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist text-brand;
+    transition: transform 200ms cubic-bezier(.23,1,.32,1), background-color 200ms ease; }
+  .jump:focus-visible { outline: 2px solid #1B6FB3; outline-offset: 4px; border-radius: 6px; }
+  .jump:focus-visible .jp-title { @apply text-brand; }
+  @media (hover: hover) and (pointer: fine) {
+    .jump:hover .jp-title { @apply text-brand; }
+    .jump:hover .jp-arrow { transform: translateY(3px); background-color: #BFE0F4; }
+  }
+  .jump:active .jp-arrow { transform: translateY(3px) scale(.94); background-color: #BFE0F4; }
+
   .prose-p { @apply leading-[1.75]; }
   .link-inline { @apply font-semibold text-brand underline decoration-sky2 decoration-2 underline-offset-4 outline-none transition-colors duration-150; }
   .link-inline:hover, .link-inline:focus-visible { @apply text-ink decoration-brand; }
@@ -279,26 +299,75 @@ tailwind.config = {
 </section>
 <section class="bg-white">
   <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-    <div class="grid gap-12 lg:grid-cols-[1.05fr,0.95fr] lg:gap-20">
+    <h2 class="reveal text-balance font-display text-3xl font-semibold tracking-[-0.03em] md:text-5xl md:leading-[1.1] lg:text-[3.25rem]">Continuity of care: <br class="hidden lg:block">from consultation to surgery and&nbsp;beyond.</h2>
+    <div class="mt-10 grid gap-12 md:mt-14 lg:grid-cols-[1.15fr,0.85fr] lg:gap-20">
       <div>
-        <h2 class="reveal font-display text-3xl font-semibold tracking-[-0.03em] md:text-[2.6rem] md:leading-[1.15]">Continuity of care: from consultation to surgery and&nbsp;beyond.</h2>
-        <p class="prose-p reveal mt-7 text-lg" style="transition-delay:.08s">NELSON EYE SURGEONS combines international expertise in ophthalmic surgery with the convenience and reassurance of locally based care. From initial consultations through to surgery and ongoing follow-up, our team is here for you at every stage. If surgery is required, our patients can now access this in a brand-new surgical facility with brand-new, up-to-date equipment, all set within contemporary surroundings at <a href="https://www.southerncrossnelsonhospital.co.nz/" target="_blank" rel="noopener" class="link-inline">Southern Cross Nelson Hospital</a>. Importantly, this is Nelson and Richmond&rsquo;s only fully accredited private hospital, accredited to NZS&nbsp;8134:2021 - meeting the Ministry of Health&rsquo;s rigorous standards for private hospitals&nbsp;<a href="#ref-1" class="link-inline" aria-label="Reference 1">(1)</a>.</p>
-        <div class="reveal mt-9" style="transition-delay:.16s"><a href="#surgery-information" class="btn-primary uppercase tracking-[0.12em]">The Surgeries We Perform
-          <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v9m0 0 3.5-3.5M8 12 4.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-        <p id="ref-1" class="reveal mt-12 max-w-xl border-t border-tint pt-5 text-sm leading-[1.7] text-haze" style="transition-delay:.2s">Reference 1: <a href="https://www.health.govt.nz/regulation-legislation/certification-of-health-care-services/certified-providers/private-hospitals" target="_blank" rel="noopener" class="link-inline !font-medium">MoH credentialled private hospitals</a></p>
+        <p class="prose-p reveal max-w-[40rem] text-lg" style="transition-delay:.08s">NELSON EYE SURGEONS combines international expertise in ophthalmic surgery with the convenience and reassurance of locally based care. From initial consultations through to surgery and ongoing follow-up, our team is here for you at every stage. If surgery is required, our patients can now access this in a brand-new surgical facility with brand-new, up-to-date equipment, all set within contemporary surroundings at <a href="https://www.southerncrossnelsonhospital.co.nz/" target="_blank" rel="noopener" class="link-inline">Southern Cross Nelson Hospital</a>. Importantly, this is Nelson and Richmond&rsquo;s only fully accredited private hospital, accredited to NZS&nbsp;8134:2021 - meeting the Ministry of Health&rsquo;s rigorous standards for private hospitals&nbsp;<a href="#ref-1" class="link-inline" aria-label="Reference 1">(1)</a>.</p>
+        <p id="ref-1" class="reveal mt-10 max-w-xl border-t border-tint pt-5 text-sm leading-[1.7] text-slate2" style="transition-delay:.14s">Reference 1: <a href="https://www.health.govt.nz/regulation-legislation/certification-of-health-care-services/certified-providers/private-hospitals" target="_blank" rel="noopener" class="link-inline !font-medium">MoH credentialled private hospitals</a></p>
       </div>
-      <div class="space-y-8">
+      <nav class="reveal lg:pt-1" aria-label="On this page" style="transition-delay:.16s">
+        <a href="#surgery-information" class="jump">
+          <span><span class="jp-title">Surgery</span><span class="jp-desc">Cataract, lens exchange, pterygium, oculoplastic, laser and glaucoma procedures.</span></span>
+          <span class="jp-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M8 3v9m0 0 3.5-3.5M8 12 4.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a href="#consults" class="jump">
+          <span><span class="jp-title">Consults</span><span class="jp-desc">Consults, surgery FAQs and anaesthesia.</span></span>
+          <span class="jp-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M8 3v9m0 0 3.5-3.5M8 12 4.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section id="surgery-information" class="scroll-mt-24 bg-mist/70">
+  <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+    <div class="section-head reveal">
+      <h2>Surgery</h2>
+      <p>The procedures we perform, explained.</p>
+    </div>
+    <div class="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[1.15fr,0.85fr] lg:gap-20">
+      <div class="grid content-start gap-4">
+        <a href="cataract-and-refractive-lens-exchange" class="surgery-row reveal group" style="transition-delay:0s">
+          <span><span class="sr-title">Cataract Surgery &amp; Refractive Lens Exchange</span><span class="sr-desc">The same operation &mdash; the difference is why it is performed.</span></span>
+          <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a href="intraocular-lens-options" class="surgery-row reveal group" style="transition-delay:.05s">
+          <span><span class="sr-title">Intraocular Lens Options</span><span class="sr-desc">Monofocal, monovision, EDoF, multifocal and toric lenses compared.</span></span>
+          <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a href="pterygium-surgery" class="surgery-row reveal group" style="transition-delay:.1s">
+          <span><span class="sr-title">Pterygium Surgery</span><span class="sr-desc">Removal with a conjunctival graft, performed as day surgery.</span></span>
+          <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a href="oculoplastic-surgery" class="surgery-row reveal group" style="transition-delay:.15s">
+          <span><span class="sr-title">Oculoplastic Surgery</span><span class="sr-desc">Eyelid, tear drainage and periocular procedures.</span></span>
+          <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a href="laser-eye-surgery" class="surgery-row reveal group" style="transition-delay:.2s">
+          <span><span class="sr-title">Laser Eye Surgery</span><span class="sr-desc">Assessment in Nelson, in partnership with a leading laser surgeon.</span></span>
+          <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <div class="surgery-row is-static reveal" style="transition-delay:.25s">
+          <span><span class="sr-title">Glaucoma Surgery</span><span class="sr-desc">Surgery to lower eye pressure and prevent optic nerve damage.</span></span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 content-start gap-4 lg:grid-cols-1 lg:gap-6">
         <div class="reveal">
-<figure class="photo aspect-[4/3] rounded-3xl shadow-lift"><img src="resources/site-images/surgery-1-new.jpeg" alt="nelson eye surgery" loading="lazy" class=""><span class="tintlayer" aria-hidden="true"></span></figure></div>
-        <div class="reveal">
-<figure class="photo aspect-[4/3] rounded-3xl shadow-lift"><img src="resources/site-images/surgery-2-new.jpg" alt="cataract surgery nelson" loading="lazy" class=""><span class="tintlayer" aria-hidden="true"></span></figure></div>
+<figure class="photo aspect-[4/3] rounded-2xl shadow-lift lg:rounded-3xl"><img src="resources/site-images/surgery-1-new.jpeg" alt="nelson eye surgery" loading="lazy" class=""><span class="tintlayer" aria-hidden="true"></span></figure></div>
+        <div class="reveal" style="transition-delay:.08s">
+<figure class="photo aspect-[4/3] rounded-2xl shadow-lift lg:rounded-3xl"><img src="resources/site-images/surgery-2-new.jpg" alt="cataract surgery nelson" loading="lazy" class=""><span class="tintlayer" aria-hidden="true"></span></figure></div>
       </div>
     </div>
   </div>
 </section>
-<section class="bg-paper">
+
+<section id="consults" class="scroll-mt-24 bg-white">
   <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-    <div class="grid gap-8 md:grid-cols-3">
+    <div class="section-head reveal">
+      <h2>Consults</h2>
+      <p>Your consultation, and what to expect before, during and after surgery.</p>
+    </div>
+    <div class="mt-10 grid gap-6 md:grid-cols-3 md:gap-8 lg:mt-14">
 
       <a href="consults" class="clipfix group reveal relative block overflow-hidden rounded-3xl bg-ink shadow-card outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2" style="transition-delay:0s">
         <img src="resources/site-images/consulting-eye-exam-new.jpeg" alt="Nelson Eye Surgeons Consults" loading="lazy" class="aspect-[16/10] w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-[1.04]">
@@ -311,7 +380,7 @@ tailwind.config = {
           </span>
         </span>
       </a>
-      <a href="surgery-faqs" class="clipfix group reveal relative block overflow-hidden rounded-3xl bg-ink shadow-card outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2" style="transition-delay:0.14s">
+      <a href="surgery-faqs" class="clipfix group reveal relative block overflow-hidden rounded-3xl bg-ink shadow-card outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2" style="transition-delay:.07s">
         <img src="resources/site-images/operating-2.jpeg" alt="Surgery FAQs" loading="lazy" class="aspect-[16/10] w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-[1.04]">
         <span class="absolute inset-0 bg-sky2/25 mix-blend-multiply" aria-hidden="true"></span>
         <span class="absolute inset-0 bg-gradient-to-t from-abyss/85 via-ink/20 to-transparent" aria-hidden="true"></span>
@@ -322,7 +391,7 @@ tailwind.config = {
           </span>
         </span>
       </a>
-      <a href="anaesthesia" class="clipfix group reveal relative block overflow-hidden rounded-3xl bg-ink shadow-card outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2" style="transition-delay:0.21000000000000002s">
+      <a href="anaesthesia" class="clipfix group reveal relative block overflow-hidden rounded-3xl bg-ink shadow-card outline-none transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-lift focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2" style="transition-delay:.14s">
         <img src="resources/site-images/0b1a8587.jpg" alt="Anaesthesia" loading="lazy" class="aspect-[16/10] w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-[1.04]">
         <span class="absolute inset-0 bg-sky2/25 mix-blend-multiply" aria-hidden="true"></span>
         <span class="absolute inset-0 bg-gradient-to-t from-abyss/85 via-ink/20 to-transparent" aria-hidden="true"></span>
@@ -333,38 +402,6 @@ tailwind.config = {
           </span>
         </span>
       </a>
-    </div>
-  </div>
-</section>
-
-<section id="surgery-information" class="scroll-mt-24 bg-mist/70">
-  <div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-    <p class="eyebrow reveal">Surgery Information</p>
-    <h2 class="reveal mt-4 max-w-3xl font-display text-3xl font-semibold tracking-[-0.03em] md:text-[2.6rem] md:leading-[1.15]" style="transition-delay:.08s">The procedures we perform, explained.</h2>
-    <div class="mt-12 grid gap-4 md:grid-cols-2 md:gap-5">
-      <a href="cataract-and-refractive-lens-exchange" class="surgery-row reveal group" style="transition-delay:0s">
-        <span><span class="sr-title">Cataract Surgery &amp; Refractive Lens Exchange</span><span class="sr-desc">The same operation &mdash; the difference is why it is performed.</span></span>
-        <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-      <a href="intraocular-lens-options" class="surgery-row reveal group" style="transition-delay:.06s">
-        <span><span class="sr-title">Intraocular Lens Options</span><span class="sr-desc">Monofocal, monovision, EDoF, multifocal and toric lenses compared.</span></span>
-        <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-      <a href="pterygium-surgery" class="surgery-row reveal group" style="transition-delay:.12s">
-        <span><span class="sr-title">Pterygium Surgery</span><span class="sr-desc">Removal with a conjunctival graft, performed as day surgery.</span></span>
-        <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-      <a href="oculoplastic-surgery" class="surgery-row reveal group" style="transition-delay:.18s">
-        <span><span class="sr-title">Oculoplastic Surgery</span><span class="sr-desc">Eyelid, tear drainage and periocular procedures.</span></span>
-        <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-      <a href="laser-eye-surgery" class="surgery-row reveal group" style="transition-delay:.24s">
-        <span><span class="sr-title">Laser Eye Surgery</span><span class="sr-desc">Assessment in Nelson, in partnership with a leading laser surgeon.</span></span>
-        <span class="sr-arrow" aria-hidden="true"><svg class="h-4 w-4" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-      <div class="surgery-row is-static reveal" style="transition-delay:.3s">
-        <span><span class="sr-title">Glaucoma Surgery</span><span class="sr-desc">Performed at <a href="https://www.southerncrossnelsonhospital.co.nz/" target="_blank" rel="noopener" class="link-inline">Southern Cross Nelson Hospital</a> (formerly Manuka Street Hospital).</span></span>
-      </div>
     </div>
   </div>
 </section>
